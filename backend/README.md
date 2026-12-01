@@ -8,14 +8,33 @@ The backend is a [FastAPI](https://fastapi.tiangolo.com/) app (Python). It recei
 backend/
 ├── main.py                  # app entry point
 ├── routers/                 # HTTP routes, one file per page
+│   ├── export.py            # "Export raw data" button
 │   ├── field_mappings.py
 │   └── ncbi.py
-├── helpers/                 # data logic used by the routers
+├── helpers/                 # logic used by the routers
 │   ├── flatten.py
 │   ├── mappings.py
 │   ├── ncbi.py
 │   ├── raw_cache.py
 │   └── structure.py
+├── artifact_links/          # links to the files of each genome (NCBI, GWH, Ensembl)
+│   ├── common.py
+│   ├── ncbi_links.py
+│   ├── gwh_links.py
+│   ├── ensembl_links.py
+│   ├── export.py
+│   ├── decisions_artifact_links.txt
+│   └── tests/               # test notebooks + example JSON
+├── raw_data/                # raw sequencing runs of each species (ENA) and choice of representative runs
+│   ├── ena_runs.py
+│   ├── select_runs.py
+│   ├── raw_data_export.py
+│   ├── decisions_raw_data.txt
+│   └── tests/
+├── final_export/            # one JSON per selection: genomes + links + raw data, joined by taxid
+│   ├── final_export.py
+│   ├── decisions_final_export.txt
+│   └── tests/
 └── storage/
     └── field_mappings.json  # saved field mappings
 ```

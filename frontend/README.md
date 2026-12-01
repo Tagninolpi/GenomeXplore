@@ -7,12 +7,18 @@ The frontend is a single-page app in plain HTML, CSS and JavaScript modules (no 
 ```text
 frontend/
 ├── index.html
-├── css/                     # styles, split per page and per component
-│   ├── style.css            # entry point: imports all the other files
+├── css/
+│   ├── style.css            # entry point: imports all the files below
 │   ├── base.css
 │   ├── layout.css
-│   ├── components/
-│   └── pages/
+│   ├── components/          # one file per component
+│   │   ├── query_bar.css
+│   │   ├── mapping_list.css
+│   │   ├── schema_tree.css
+│   │   └── result_table.css
+│   └── pages/               # one file per page
+│       ├── setup_field_mapping.css
+│       └── base_query.css
 └── js/
     ├── app.js               # page loader and menu
     ├── api.js               # all calls to the backend
