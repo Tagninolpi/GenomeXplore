@@ -587,5 +587,151 @@
     "master_wgs_url": 1
    }
   }
+ },
+ "all bat": {
+  "total": 32,
+  "taxid": "9397",
+  "refseq": true,
+  "structure": {
+   "accession": 32,
+   "current_accession": 32,
+   "paired_accession": 32,
+   "source_database": 32,
+   "organism": {
+    "tax_id": 32,
+    "organism_name": 32,
+    "common_name": 25,
+    "infraspecific_names": {
+     "isolate": 19,
+     "sex": 22,
+     "breed": 2,
+     "ecotype": 1
+    }
+   },
+   "assembly_info": {
+    "assembly_level": 32,
+    "assembly_status": 32,
+    "paired_assembly": {
+     "accession": 32,
+     "status": 32,
+     "only_genbank": 14,
+     "refseq_genbank_are_different": 20,
+     "differences": 20,
+     "only_refseq": 6,
+     "annotation_name": 7,
+     "changed": 1
+    },
+    "assembly_name": 32,
+    "assembly_type": 32,
+    "bioproject_lineage": 32,
+    "bioproject_accession": 32,
+    "release_date": 32,
+    "submitter": 32,
+    "refseq_category": 32,
+    "sequencing_tech": 32,
+    "assembly_method": 32,
+    "biosample": {
+     "accession": 32,
+     "last_updated": 32,
+     "publication_date": 32,
+     "submission_date": 32,
+     "sample_ids": 32,
+     "description": {
+      "title": 32,
+      "organism": {
+       "tax_id": 32,
+       "organism_name": 32
+      },
+      "comment": 8
+     },
+     "owner": {
+      "name": 31,
+      "contacts": 19
+     },
+     "models": 32,
+     "package": 32,
+     "attributes": 29,
+     "status": {
+      "status": 32,
+      "when": 32
+     },
+     "age": 8,
+     "biomaterial_provider": 12,
+     "collected_by": 20,
+     "collection_date": 22,
+     "geo_loc_name": 23,
+     "isolate": 19,
+     "lat_lon": 7,
+     "sex": 29,
+     "tissue": 28,
+     "dev_stage": 16,
+     "identified_by": 8,
+     "project_name": 8,
+     "sample_name": 9,
+     "bioprojects": 13,
+     "breed": 4,
+     "ecotype": 5,
+     "strain": 2,
+     "cultivar": 1,
+     "isolation_source": 2
+    },
+    "blast_url": 32,
+    "comments": 32,
+    "synonym": 1
+   },
+   "assembly_stats": {
+    "total_number_of_chromosomes": 15,
+    "total_sequence_length": 32,
+    "total_ungapped_length": 32,
+    "number_of_contigs": 32,
+    "contig_n50": 32,
+    "contig_l50": 32,
+    "number_of_scaffolds": 32,
+    "scaffold_n50": 32,
+    "scaffold_l50": 32,
+    "number_of_component_sequences": 32,
+    "atgc_count": 32,
+    "gc_count": 32,
+    "gc_percent": 32,
+    "genome_coverage": 32,
+    "number_of_organelles": 11
+   },
+   "annotation_info": {
+    "name": 32,
+    "provider": 32,
+    "release_date": 32,
+    "report_url": 26,
+    "stats": {
+     "gene_counts": {
+      "total": 32,
+      "protein_coding": 32,
+      "non_coding": 32,
+      "pseudogene": 32,
+      "other": 32
+     }
+    },
+    "busco": {
+     "busco_lineage": 32,
+     "busco_ver": 32,
+     "complete": 32,
+     "single_copy": 32,
+     "duplicated": 32,
+     "fragmented": 32,
+     "missing": 32,
+     "total_count": 32
+    },
+    "method": 32,
+    "pipeline": 32,
+    "software_version": 32,
+    "status": 32
+   },
+   "wgs_info": {
+    "wgs_project_accession": 32,
+    "master_wgs_url": 32,
+    "wgs_contigs_url": 32
+   },
+   "organelle_info": 11,
+   "additional_submitters": 7
+  }
  }
 }
