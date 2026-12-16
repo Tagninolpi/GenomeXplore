@@ -40,7 +40,7 @@ There is only one subscriber slot: only one page is shown at a time, and `app.js
 
 # import_data.js
 
-`mergeImport(columns, rows, imported)` adds the values of an imported JSON file to the table on screen as new columns. Nothing is sent to the backend, and the inputs are not modified. It is used by the Base query page.
+`mergeImport(columns, rows, imported)` adds the values of an imported JSON file to the table on screen as new columns. Nothing is sent to the backend, and the inputs are not modified. It is used by the Assembly table page.
 
 - **File format**: one entry per accession, each holding `column name: value`:
 

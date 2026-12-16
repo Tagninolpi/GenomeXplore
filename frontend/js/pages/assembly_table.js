@@ -6,8 +6,8 @@ import { createResultTable } from "../components/result_table.js";
 import { mergeImport } from "../import_data.js";
 import { statusSetter } from "../ui.js";
 
-export const id = "base-query";
-export const title = "Base query";
+export const id = "assembly-table";
+export const title = "Assembly table";
 
 const SOON = "Coming soon";
 

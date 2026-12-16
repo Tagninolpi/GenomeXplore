@@ -24,7 +24,7 @@ export function mount(el) {
         <div class="module" id="module"></div>
         <div class="exportbar">
           <input type="text" id="name" placeholder="Mapping name" aria-label="Mapping name" autocomplete="off" />
-          <button id="export" disabled>Export</button>
+          <button id="export" disabled>Save</button>
         </div>
       </section>
     </div>

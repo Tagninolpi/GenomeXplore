@@ -7,7 +7,7 @@ Reusable building blocks of the two pages. Each one is a function `createX(conta
 | `query_bar.js`     | Both pages   | `focus`, `setBusy`                     |
 | `mapping_list.js`  | Both pages   | `getSelected`, `clear`, `destroy`      |
 | `schema_tree.js`   | Setup page   | `getPruned`, `destroy`                 |
-| `result_table.js`  | Base query   | `destroy`                              |
+| `result_table.js`  | Assembly table   | `destroy`                              |
 
 ## Adding a component
 

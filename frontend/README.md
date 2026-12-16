@@ -18,7 +18,7 @@ frontend/
 │   │   └── result_table.css
 │   └── pages/               # one file per page
 │       ├── setup_field_mapping.css
-│       └── base_query.css
+│       └── assembly_table.css
 └── js/
     ├── app.js               # page loader and menu
     ├── api.js               # all calls to the backend
@@ -27,7 +27,7 @@ frontend/
     ├── import_data.js       # merge an imported JSON file into the table
     ├── pages/               # one file per page
     │   ├── setup_field_mapping.js
-    │   └── base_query.js
+    │   └── assembly_table.js
     └── components/          # reusable blocks used by the pages
         ├── mapping_list.js
         ├── query_bar.js
@@ -39,7 +39,7 @@ frontend/
 | ---------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `css/`           | Styles of the whole app                                                       | [css/README.md](css/README.md)                       |
 | `js/`            | Page loader, backend calls, shared data, import                               | [js/README.md](js/README.md)                         |
-| `js/pages/`      | The two pages: they assemble the components and handle the search/save/import | [js/pages/README.md](js/pages/README.md)             |
+| `js/pages/`      | The two pages: they assemble the components and handle the search, save, export and import | [js/pages/README.md](js/pages/README.md)             |
 | `js/components/` | Reusable blocks: search bar, mapping list, schema tree, result table          | [js/components/README.md](js/components/README.md)   |
 
 ## `index.html`
@@ -53,7 +53,7 @@ Minimal HTML shell: title, page menu (`#nav`), the area where the current page i
 ```text
 index.html ─► js/app.js
                ├─ builds the menu from the list of pages
-               └─ shows the page matching the URL (#/setup-field-mapping or #/base-query)
+               └─ shows the page matching the URL (#/setup-field-mapping or #/assembly-table)
                    └─ page.mount() builds the page from its components
                        └─ store.js loads the saved mappings from the backend (once)
 ```
@@ -70,11 +70,14 @@ setup_field_mapping.js ──► store.addMapping() ── api.js: POST /api/fie
                                   └─ once the backend confirms ──► mapping_list refreshes
 ```
 
-### Base query page: query, import
+### Assembly table page (`assembly_table.js`): query, export, import
 
 ```text
-mapping_list (selected mapping) + query_bar (taxid) ──► base_query.js
-base_query.js ── api.js: GET /api/ncbi/query ──► backend ──► result_table
+mapping_list (selected mapping) + query_bar (taxid) ──► assembly_table.js
+assembly_table.js ── api.js: GET /api/ncbi/query ──► backend ──► result_table
+
+Export raw data ──► export window (data types, from GET /api/export/data-types)
+                └─► api.js: POST /api/export (accessions of the table) ──► backend ──► JSON file downloaded by the browser
 
 Import data ──► import_data.js (merges the file into the rows) ──► result_table redrawn
                 (nothing is sent to the backend)

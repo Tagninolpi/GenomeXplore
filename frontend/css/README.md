@@ -44,6 +44,6 @@ Top bar and menu, page container, two-column layout, panels, status line, hint t
 
 Setup page only: Remove button, name + Export bar.
 
-# pages/base_query.css
+# pages/assembly_table.css
 
-Base query page only: action buttons, import report popup.
+Assembly table page only: action buttons, import report popup, export window (raw data types).

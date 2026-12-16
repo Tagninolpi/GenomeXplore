@@ -1,8 +1,8 @@
 // To add a page: create js/pages/<name>.js exporting `id`, `title` and `mount(container)'
 import * as setupFieldMapping from "./pages/setup_field_mapping.js";
-import * as baseQuery from "./pages/base_query.js";
+import * as assemblyTable from "./pages/assembly_table.js";
 
-const PAGES = [setupFieldMapping, baseQuery];
+const PAGES = [setupFieldMapping, assemblyTable];
 
 // setupFieldMapping.id = ./pages/setup_field_mapping.js
 // .title = page menu text
@@ -22,7 +22,7 @@ for (const page of PAGES) {
 }
 
 function show() {
-  const id = location.hash.slice(2); // "#/base-query" -> "base-query"
+  const id = location.hash.slice(2); // "#/assembly-table" -> "assembly-table"
   const page = PAGES.find((p) => p.id === id) ?? PAGES[0];
 
   // Put the real address in the URL when it was empty or unknown (no hashchange fires for this).

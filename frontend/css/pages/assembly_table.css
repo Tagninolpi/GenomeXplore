@@ -1,4 +1,4 @@
-/* base_query.js: action buttons above the table, import report popup. */
+/* assembly_table.js: action buttons above the table, import report popup. */
 
 .actionbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .actionbar button { height: 34px; padding: 0 14px; }

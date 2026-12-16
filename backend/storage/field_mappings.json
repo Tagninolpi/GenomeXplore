@@ -1,1 +1,13 @@
-{}
+{
+ "test1": {
+  "total": 1,
+  "taxid": "9606",
+  "refseq": true,
+  "structure": {
+   "accession": 1,
+   "current_accession": 1,
+   "paired_accession": 1,
+   "source_database": 1
+  }
+ }
+}

@@ -1,13 +1,14 @@
 # Routers
 
-Routers receive the requests sent by the frontend, check the input and call the helpers. They contain very little logic: the work is done in [`helpers/`](../helpers/README.md) (the [backend README](../README.md#how-the-scripts-work-together) shows which helpers each route calls). Both routers are registered in `main.py`, and each serves one page of the app.
+Routers receive the requests sent by the frontend, check the input and call the helpers. They contain very little logic: the work is done in [`helpers/`](../helpers/README.md) and in the export packages (`artifact_links/`, `raw_data/`, `final_export/`); the [backend README](../README.md#how-the-scripts-work-together) shows which scripts each route calls. The three routers are registered in `main.py`.
 
 When a request fails, the router answers with an error message. The frontend (`js/api.js`) displays it in red in the status line of the page. The messages of each router are listed below.
 
 | Router              | Route prefix          | Used by (frontend)                                                     |
 | ------------------- | --------------------- | ---------------------------------------------------------------------- |
 | `field_mappings.py` | `/api/field-mappings` | `store.js`: mapping list on both pages, add and remove                 |
-| `ncbi.py`           | `/api/ncbi`           | `setup_field_mapping.js` (`/structure`) and `base_query.js` (`/query`) |
+| `ncbi.py`           | `/api/ncbi`           | `setup_field_mapping.js` (`/structure`) and `assembly_table.js` (`/query`) |
+| `export.py`         | `/api/export`         | `assembly_table.js`: **Export raw data** button (the data types menu and the export) |
 
 ---
 
@@ -47,6 +48,43 @@ Manages the saved field mappings. The router never touches the JSON file itself:
 
 ---
 
+# export.py
+
+Builds the export of the genomes of the table: the links to their files and representative raw data runs. The route does the checks and gets the species information from the cache, then hands the work to [`final_export/`](../final_export/) (see its README).
+
+## Validation
+
+**`ExportIn`**: the format of the request sent by the **Export raw data** button: `taxid` (digits only), `refseq` (true/false), `accessions` (at least one) and `data_types` (at least one, `RNA-Seq` by default). A request that does not match is refused. The data types are checked before any long work (`check_data_type`, case does not matter), so a typo is refused straight away.
+
+## Endpoints
+
+### `GET /data-types`
+
+Returns the list of the data types known by ENA (RNA-Seq, ChIP-Seq, Hi-C...). The frontend uses it to fill the menu of the export window.
+
+### `POST /`
+
+1. Checks the data types.
+2. Gets the raw reports of the search (`taxid`, `refseq`) with `_reports` from `routers/ncbi.py`: from the cache if the search was just made, otherwise downloaded again.
+3. For each accession, reads its species taxid, species name and assembly name from the report. The taxid is the one of the genome's own species, not the taxid of the search (e.g. `9397` = all bats). An accession that is not in the reports goes into `problems`.
+4. Calls `build_final_export(genomes, data_types)`, which gets the links and the raw data and returns the whole export.
+5. Returns the export: `{ format, format_version, created, raw_data_selection, species, problems }`.
+
+This route is slow: it queries the NCBI folder pages and ENA once per genome or species, with pauses. The frontend warns above 20 assemblies.
+
+## Error messages
+
+| When                                                                | Message                                                                                  |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| A data type is not known by ENA                                     | `"<type>" is not a data type known by ENA (e.g. RNA-Seq, ChIP-Seq, Hi-C, WGS)` (error 422) |
+| The NCBI request of the search fails                                | `NCBI request failed: <reason>` (same as the `ncbi.py` routes)                           |
+| An accession is not in the results of the search                    | Not an error: an entry in `problems`: `not in the results of the search, search again before exporting` |
+| Wrong format (`ExportIn`: taxid not digits, no accession...)        | Automatic validation error, shown as a generic "Request failed" message                  |
+
+A genome or species that fails (not found, no answer from NCBI or ENA) is not an error either: it goes into `problems` with its step (`input`, `links` or `raw data`), and the rest of the export carries on.
+
+---
+
 # ncbi.py
 
 Both endpoints take a `taxid` (digits only) and a `refseq` setting (default `true`). Neither downloads anything directly: they call the internal function `_reports(taxid, refseq)`, which gets the reports from [`raw_cache.get_reports()`](../helpers/README.md#raw_cachepy) and turns an NCBI failure into an error message. A `/structure` search followed by a `/query` with the same `taxid` and `refseq` therefore needs only one NCBI request.
@@ -63,7 +101,7 @@ Used by the **Setup field mapping** page to build the schema tree. It does not u
 
 ### `GET /query`
 
-Used by the **Base query** page to get the result table. It has one more required parameter: `mapping`, the name of the saved mapping to apply.
+Used by the **Assembly table** page to get the result table. It has one more required parameter: `mapping`, the name of the saved mapping to apply.
 
 1. Loads the mapping with `mappings.get(mapping)`.
 2. Gets the raw reports (`_reports`).
